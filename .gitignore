@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# Project specific - temporary/generated files
+*.log
+logs/
+models/*.pkl
+models/*.joblib
+
+# Exclude large data files and instructions
+RR - Player list and Instructions (1)/
+auction2025 sold players to team/
+Instructions*.pdf
+
+# Temporary Python scripts (keep only main src files)
+create_*.py
+find_*.py
+verify_*.py
+check_*.py
+diagnostic_*.py
+validate_*.py
+more_options.py
+recommend_new_squad.py
+find_better_players.py
+find_alternatives.py
+build_final_9_player_squad.py
+presentation_content_*.py
+
+# Keep only essential results
+results/*_SUMMARY.md
+results/PHASE*.md
+results/TASK*.md
+
+# Kiro specific
+.kiro/

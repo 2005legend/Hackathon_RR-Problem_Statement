@@ -1,0 +1,66 @@
+{
+  "budget": {
+    "total_purse": 16.05,
+    "currency": "INR Crores",
+    "description": "Available budget for player acquisition"
+  },
+  "player_counts": {
+    "min_players": 2,
+    "max_players": 9,
+    "description": "Minimum and maximum players to select"
+  },
+  "nationality": {
+    "max_overseas": 1,
+    "min_indian": 1,
+    "description": "Maximum 1 overseas player, rest must be Indian"
+  },
+  "role_requirements": {
+    "critical": {
+      "wicket_keeper": 1,
+      "spinner": 1
+    },
+    "high_priority": {
+      "death_bowler": 1,
+      "middle_order_batter": 1
+    },
+    "description": "Critical roles must be filled, high priority roles preferred"
+  },
+  "current_rr_squad": {
+    "total_players": 16,
+    "overseas_players": 7,
+    "money_spent": 108.95,
+    "players": [
+      {"name": "Yashaswi Jaiswal", "amount": 18.0, "overseas": false},
+      {"name": "Dhruv Jurel", "amount": 14.0, "overseas": false},
+      {"name": "Ravindra Jadeja", "amount": 14.0, "overseas": false},
+      {"name": "Riyan Parag", "amount": 14.0, "overseas": false},
+      {"name": "Jofra Archer", "amount": 12.5, "overseas": true},
+      {"name": "Shimron Hetmyer", "amount": 11.0, "overseas": true},
+      {"name": "Tushar Deshpande", "amount": 6.5, "overseas": false},
+      {"name": "Sandeep Sharma", "amount": 4.0, "overseas": false},
+      {"name": "Nandre Burger", "amount": 3.5, "overseas": true},
+      {"name": "Sam Curran", "amount": 2.4, "overseas": true},
+      {"name": "Kwena Maphaka", "amount": 1.5, "overseas": true},
+      {"name": "Vaibhav Suryavanshi", "amount": 1.1, "overseas": false},
+      {"name": "Shubham Dubey", "amount": 0.8, "overseas": false},
+      {"name": "Yudhvir Charak", "amount": 0.35, "overseas": false},
+      {"name": "Lhuan-Dre Pretorious", "amount": 0.3, "overseas": true},
+      {"name": "Donovan Ferreira", "amount": 1.0, "overseas": true}
+    ],
+    "identified_gaps": {
+      "critical": [
+        "Backup wicket-keeper (only Dhruv Jurel available)",
+        "Indian spinner (only Jadeja, released Hasaranga & Theekshana)"
+      ],
+      "high_priority": [
+        "Middle-order stability (over-reliance on Parag & Hetmyer)",
+        "Death bowling depth (Archer injury-prone)"
+      ]
+    }
+  },
+  "venue_context": {
+    "home_ground": "Sawai Mansingh Stadium, Jaipur",
+    "pitch_characteristics": "Dry, spin-friendly, slows down in second innings",
+    "strategic_advantage": "Leg-spinners and off-spinners perform better"
+  }
+}

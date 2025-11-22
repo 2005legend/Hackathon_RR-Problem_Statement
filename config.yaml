@@ -1,0 +1,94 @@
+# RR IPL 2026 Auction Strategy - Configuration File
+
+# Computation Settings
+computation:
+  top_N: 30  # Run heavy computations for top N candidates
+  bootstrap_models: 50  # Number of bootstrap XGBoost models
+  monte_carlo_runs: 10000  # Number of Monte Carlo simulation runs per player
+  random_seed: 42  # For reproducibility
+
+# Model Settings
+model:
+  min_r2: 0.60  # Minimum acceptable R² score
+  max_mae: 2.0  # Maximum acceptable MAE in Crores
+  max_rmse: 3.0  # Maximum acceptable RMSE in Crores
+  max_bid_review_threshold: 5.0  # Crores - require human review if model uncertain
+  
+  # XGBoost Hyperparameters
+  xgboost:
+    n_estimators: 100
+    max_depth: 5
+    learning_rate: 0.1
+    tree_method: 'hist'  # Histogram-based algorithm
+    device: 'cuda'  # Use GPU acceleration (XGBoost 2.0+ API)
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+# GPU Settings
+gpu:
+  enabled: true
+  exclusive_training: true  # No concurrent CPU-heavy jobs during GPU training
+  device_id: 0  # GPU device ID (0 for first GPU)
+
+# Optimization Constraints
+optimization:
+  budget: 16.05  # Crores - available purse
+  min_players: 2  # Minimum players to select
+  max_players: 9  # Maximum players to select
+  max_overseas: 1  # Maximum overseas players
+  min_keepers: 1  # Minimum wicket-keepers (critical gap)
+  min_spinners: 1  # Minimum spinners (critical gap)
+  min_death_bowlers: 1  # Minimum death bowlers (soft constraint)
+
+# Role Priority Weights (based on RR gaps)
+role_priorities:
+  keeper: 0.10  # +10% boost
+  leg_spinner: 0.12  # +12% boost
+  off_spinner: 0.08  # +8% boost
+  death_bowler: 0.12  # +12% boost
+  middle_order: 0.08  # +8% boost
+  all_rounder: 0.05  # +5% boost
+  utility: 0.03  # +3% boost
+
+# Feature Engineering Weights
+feature_weights:
+  batting_component: 0.35
+  bowling_component: 0.30
+  fielding_component: 0.15
+  recent_form_component: 0.20
+  recent_form_multiplier: 3.0  # Weight for 2024-25 season
+
+# Risk Assessment Weights
+risk_weights:
+  injury_risk: 0.40
+  form_volatility: 0.30
+  availability_risk: 0.20
+  age_risk: 0.10  # For players > 35 years
+
+# Auction Simulation Parameters
+auction_simulation:
+  poisson_lambda: 1.5  # Average number of competing teams
+  inflation_per_competitor: 0.15  # 15% price inflation per competitor
+  target_success_probability: 0.80  # Target 80% success rate for optimal bid
+
+# Data Paths
+data_paths:
+  raw_data_dir: 'RR - Player list and Instructions (1)/Rajasthan Royals - Player List and Instructions/Hackathon_data_pack'
+  player_list_excel: 'RR - Player list and Instructions (1)/Rajasthan Royals - Player List and Instructions/Player List.xlsx'
+  instructions_pdf: 'Instructions (1) (1).pdf'
+  output_dir: 'results'
+  reports_dir: 'reports'
+  models_dir: 'models'
+
+# Logging
+logging:
+  level: 'INFO'  # DEBUG, INFO, WARNING, ERROR
+  file: 'logs/rr_auction_strategy.log'
+  console: true
+
+# Visualization Settings
+visualization:
+  style: 'seaborn'
+  figure_size: [12, 8]
+  dpi: 300
+  save_format: 'png'
