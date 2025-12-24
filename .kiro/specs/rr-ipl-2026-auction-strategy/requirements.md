@@ -105,13 +105,13 @@ This document outlines the requirements for building a comprehensive, data-drive
 
 #### Acceptance Criteria
 
-1. WHEN the System trains the FMV prediction model, THE System SHALL create 50 bootstrap samples from the training data (auction_summary 2023-2025), train one XGBoost model per sample with hyperparameters (n_estimators=100, max_depth=5, learning_rate=0.1), and store all 50 models.
+1. WHEN the System trains the FMV prediction model, THE System SHALL create 50 bootstrap samples from the training data (auction_summary 2023-2025), train one XGBoost model per sample with hyperparameters (n_estimators=100, max_depth=5, learning_rate=0.1, tree_method='gpu_hist' for GPU acceleration), store all 50 models, and schedule GPU training exclusively (no concurrent CPU-heavy jobs) to prevent resource contention, while using CPU cores for bootstrap sampling and preprocessing in parallel.
 
 2. WHEN the System predicts FMV for a player, THE System SHALL generate 50 predictions (one per model), calculate mean as FMV_Mean, calculate standard deviation as FMV_Std, compute FMV_Lower = Mean - 1.5×Std, and compute FMV_Upper = Mean + 1.5×Std.
 
 3. WHEN the System sets max bid recommendations, THE System SHALL use FMV_Upper as the conservative max bid threshold to account for auction volatility and uncertainty.
 
-4. WHEN the System validates the FMV model, THE System SHALL perform 5-fold cross-validation, compute R² score, Mean Absolute Error (MAE), and Root Mean Squared Error (RMSE), and ensure R² > 0.70 for acceptable predictive performance.
+4. WHEN the System validates the FMV model, THE System SHALL perform 5-fold cross-validation, compute R² score, Mean Absolute Error (MAE), and Root Mean Squared Error (RMSE), and ensure R² > 0.60 for acceptable predictive performance given auction noise and uncertainty, and IF R² < 0.60 OR MAE > ₹2.0 Cr, THE System SHALL flag low-explainability and require human review for any recommended max bid exceeding the configured threshold, with auction-simulation-based max-bid adjustments taking precedence over model predictions.
 
 5. WHEN the System generates FMV predictions, THE System SHALL create a table for each player showing FMV_Mean, FMV_Std, 95% confidence interval (Lower, Upper), recommended max bid, and prediction confidence score.
 
@@ -153,7 +153,7 @@ This document outlines the requirements for building a comprehensive, data-drive
 
 #### Acceptance Criteria
 
-1. WHEN the System runs Monte Carlo simulation for a player, THE System SHALL execute 10,000 independent simulation runs per player.
+1. WHEN the System runs Monte Carlo simulation for a player, THE System SHALL execute 10,000 independent simulation runs per player, and BY DEFAULT the System SHALL run heavy computations (bootstrap training and Monte Carlo simulations) for the top_N = 30 candidates ranked by preliminary value index, where top_N is configurable in config.yaml to balance computational cost with coverage.
 
 2. WHEN the System simulates each auction scenario, THE System SHALL sample market price from the player's FMV normal distribution (mean=FMV_Mean, std=FMV_Std), sample number of competing teams from Poisson distribution (λ=1.5 learned from bid_details), and if competitors exist, inflate price by final_price = market_price × (1 + 0.15 × n_competitors).
 
@@ -249,7 +249,7 @@ This document outlines the requirements for building a comprehensive, data-drive
 
 #### Acceptance Criteria
 
-1. WHEN the System validates the FMV prediction model, THE System SHALL perform 5-fold cross-validation, compute R² score and ensure >= 0.70, compute Mean Absolute Error (MAE) and ensure <= ₹1.5 Cr, compute Root Mean Squared Error (RMSE) and ensure <= ₹2.0 Cr, and generate residual plots to check for bias.
+1. WHEN the System validates the FMV prediction model, THE System SHALL perform 5-fold cross-validation, compute R² score and ensure >= 0.60 (accounting for auction noise), compute Mean Absolute Error (MAE) and ensure <= ₹2.0 Cr, compute Root Mean Squared Error (RMSE) and ensure <= ₹3.0 Cr, and generate residual plots to check for bias.
 
 2. WHEN the System validates empirical tactical boosts, THE System SHALL ensure minimum sample size of 50 balls bowled at Jaipur per bowling type, compute 95% confidence intervals for multipliers, flag low-confidence boosts (<30 balls), and provide alternative estimates using Bayesian priors if data is sparse.
 

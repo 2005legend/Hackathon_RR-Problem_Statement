@@ -67,10 +67,28 @@ find_alternatives.py
 build_final_9_player_squad.py
 presentation_content_*.py
 
-# Keep only essential results
-results/*_SUMMARY.md
-results/PHASE*.md
-results/TASK*.md
+# Exclude most markdown files except essential ones
+*.md
+!README.md
+!PROJECT_README.md
+!IMPLEMENTATION_SUMMARY.md
+!QUICK_START_GUIDE.md
+
+# Exclude submission files and zips
+RR_IPL2026_SUBMISSION/
+*.zip
+
+# Exclude player list CSVs (can be regenerated)
+*_Players_List.csv
+PHASE1_DATA_TEMPLATE.csv
+
+# Exclude most results except final outputs
+results/
+!results/RR_FINAL_SQUAD_2026.xlsx
+!results/RR_Methodology_Approach.pdf
 
 # Kiro specific
 .kiro/
+
+# Git commands file
+git_push_commands.txt
